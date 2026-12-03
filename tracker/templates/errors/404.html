@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Page not found | Phone Pal{% endblock %}
+{% block auth_content %}
+<header class="auth-heading">
+  <p class="auth-eyebrow">A little detour</p>
+  <p class="error-code" aria-label="Error 404">
+    <span aria-hidden="true">404</span>
+    <span>Page not found</span>
+  </p>
+  <h1 id="auth-title">This page is out of focus.</h1>
+  <p class="auth-description">
+    We couldn’t find the page you were looking for. Let’s get you back to Phone Pal.
+  </p>
+</header>
+
+<a class="button button-primary error-home-link" href="{{ url_for('auth.login') }}">
+  <span>Back to Phone Pal</span>
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4.5 12h14m-5.5-5.5L18.5 12 13 17.5" />
+  </svg>
+</a>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %} {% block title %}Create your account | Phone Pal{%
+endblock %} {% block auth_content %}
+<header class="auth-heading">
+  <p class="auth-eyebrow">Start feeling focused</p>
+  <h1 id="auth-title">Create your account.</h1>
+  <p class="auth-description">
+    Your friendly guide to a calmer digital routine.
+  </p>
+</header>
+
+<form class="auth-form" method="post" action="{{ url_for('auth.signup') }}">
+  <div class="form-field">
+    <label for="name">Your name</label>
+    <div class="input-wrap">
+      <svg
+        class="field-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="8" r="3.25" />
+        <path d="M5.5 20v-1.6a6.5 6.5 0 0 1 13 0V20h-13Z" />
+      </svg>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="Alex Morgan"
+        autocomplete="name"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="email">Email address</label>
+    <div class="input-wrap">
+      <svg
+        class="field-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="3.75" y="5.75" width="16.5" height="12.5" rx="2.5" />
+        <path d="m5 7 7 5.5L19 7" />
+      </svg>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="you@example.com"
+        autocomplete="email"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="password">Password</label>
+    <div class="input-wrap">
+      <svg
+        class="field-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="5" y="10" width="14" height="10.5" rx="2.5" />
+        <path d="M8 10V7.5a4 4 0 0 1 8 0V10m-4 4v2.5" />
+      </svg>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="At least 8 characters"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      />
+      <button
+        class="password-visibility"
+        type="button"
+        aria-label="Show password"
+        aria-pressed="false"
+        data-visible="false"
+        data-password-toggle
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M2.75 12s3.25-6 9.25-6 9.25 6 9.25 6-3.25 6-9.25 6-9.25-6-9.25-6Z"
+          />
+          <circle cx="12" cy="12" r="2.75" />
+          <path class="password-eye-slash" d="m4 4 16 16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <label class="consent-row" for="terms">
+    <input id="terms" name="terms" type="checkbox" required />
+    <span
+      >I agree to the <span class="text-emphasis">Terms</span> and
+      <span class="text-emphasis">Privacy Policy</span>.</span
+    >
+  </label>
+
+  <button class="button button-primary" type="submit">
+    <span>Create account</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4.5 12h14m-5.5-5.5L18.5 12 13 17.5" />
+    </svg>
+  </button>
+</form>
+
+<p class="auth-switch">
+  Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a>
+</p>
+{% endblock %}

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  {% macro phone_pal_brand(variant) %}
+  <a
+    class="brand {{ variant }}"
+    href="{{ url_for('auth.login') }}"
+    aria-label="Phone Pal home"
+  >
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none">
+        <g transform="rotate(-5 20 20)">
+          <rect
+            x="2.5"
+            y="2.5"
+            width="35"
+            height="35"
+            rx="11"
+            fill="#ffd04b"
+            stroke="#40312b"
+            stroke-width="3.5"
+          />
+          <circle cx="15" cy="19" r="2.8" fill="#40312b" />
+          <circle cx="25" cy="19" r="2.8" fill="#40312b" />
+        </g>
+      </svg>
+    </span>
+    <span>Phone Pal</span>
+  </a>
+  {% endmacro %}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff7d9" />
+    <title>{% block title %}Phone Pal{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='base.css') }}"
+    />
+  </head>
+  <body>
+    <main class="auth-page">
+      <div class="auth-shell">
+        <aside class="story-panel" aria-label="Phone Pal introduction">
+          <div class="story-main">
+            <svg
+              class="mascot"
+              viewBox="0 0 180 210"
+              fill="none"
+              role="img"
+              aria-label="Phone Pal mascot"
+            >
+              <ellipse
+                class="pal-shadow"
+                cx="90"
+                cy="194"
+                rx="47"
+                ry="9"
+                fill="#4A352C"
+                fill-opacity=".12"
+              ></ellipse>
+              <g class="pal-sprout">
+                <path
+                  d="M91 37c-2-13 4-22 15-27"
+                  stroke="#4A352C"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                ></path>
+                <path
+                  d="M104 11c9-7 19-5 24-2-2 10-11 17-24 12V11Z"
+                  fill="#F6C84B"
+                  stroke="#4A352C"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+              <g class="pal-arm-left">
+                <path
+                  d="M40 102c-18 3-25 14-28 25"
+                  stroke="#4A352C"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                ></path>
+                <circle
+                  cx="11"
+                  cy="130"
+                  r="7"
+                  fill="#F6C84B"
+                  stroke="#4A352C"
+                  stroke-width="5"
+                ></circle>
+              </g>
+              <g class="pal-arm-right">
+                <path
+                  d="M140 102c18 3 25 14 28 25"
+                  stroke="#4A352C"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                ></path>
+                <circle
+                  cx="169"
+                  cy="130"
+                  r="7"
+                  fill="#F6C84B"
+                  stroke="#4A352C"
+                  stroke-width="5"
+                ></circle>
+              </g>
+              <path
+                d="M58 166c-5 12-5 20-3 26"
+                stroke="#4A352C"
+                stroke-width="9"
+                stroke-linecap="round"
+              ></path>
+              <path
+                d="M122 166c5 12 5 20 3 26"
+                stroke="#4A352C"
+                stroke-width="9"
+                stroke-linecap="round"
+              ></path>
+              <path
+                d="M43 193c5-8 15-10 23-4 3 2 2 7-2 8l-17 1c-4 0-6-2-4-5Z"
+                fill="#F28A48"
+                stroke="#4A352C"
+                stroke-width="5"
+              ></path>
+              <path
+                d="M137 193c-5-8-15-10-23-4-3 2-2 7 2 8l17 1c4 0 6-2 4-5Z"
+                fill="#F28A48"
+                stroke="#4A352C"
+                stroke-width="5"
+              ></path>
+              <g class="pal-body">
+                <rect
+                  x="35"
+                  y="29"
+                  width="110"
+                  height="145"
+                  rx="36"
+                  fill="#36B875"
+                  stroke="#4A352C"
+                  stroke-width="6"
+                ></rect>
+                <path
+                  d="M48 62c0-13 10-23 23-23h40"
+                  stroke="white"
+                  stroke-opacity=".26"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                ></path>
+                <rect
+                  x="49"
+                  y="52"
+                  width="82"
+                  height="91"
+                  rx="27"
+                  fill="#FFF8ED"
+                  stroke="#4A352C"
+                  stroke-width="5"
+                ></rect>
+                <path
+                  d="M71 142h38"
+                  stroke="#E7D6C1"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                ></path>
+                <g class="pal-face">
+                  <g class="pal-eyes">
+                    <ellipse
+                      cx="72"
+                      cy="91"
+                      rx="6"
+                      ry="8"
+                      fill="#4A352C"
+                    ></ellipse>
+                    <ellipse
+                      cx="108"
+                      cy="91"
+                      rx="6"
+                      ry="8"
+                      fill="#4A352C"
+                    ></ellipse>
+                    <circle cx="74" cy="88" r="2" fill="white"></circle>
+                    <circle cx="110" cy="88" r="2" fill="white"></circle>
+                  </g>
+                  <ellipse
+                    cx="64"
+                    cy="107"
+                    rx="8"
+                    ry="4"
+                    fill="#F28A48"
+                    fill-opacity=".35"
+                  ></ellipse>
+                  <ellipse
+                    cx="116"
+                    cy="107"
+                    rx="8"
+                    ry="4"
+                    fill="#F28A48"
+                    fill-opacity=".35"
+                  ></ellipse>
+                  <path
+                    d="M80 108c2 10 18 10 20 0"
+                    stroke="#4A352C"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  ></path>
+                </g>
+                <circle cx="90" cy="158" r="5" fill="#19784C"></circle>
+              </g>
+            </svg>
+
+            <div class="story-copy">
+              <p class="story-badge">
+                <span aria-hidden="true">✦</span> Your focus adventure
+              </p>
+              <h1>Make screen time your superpower.</h1>
+              <p class="story-description">
+                Team up with your new pal, earn streaks, and level up your focus
+                one day at a time.
+              </p>
+            </div>
+          </div>
+
+          <p class="privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 3.5 19 6v5.4c0 4.5-2.8 7.4-7 9.1-4.2-1.7-7-4.6-7-9.1V6l7-2.5Z"
+              />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            Your app activity stays private.
+          </p>
+        </aside>
+
+        <section class="auth-panel" aria-labelledby="auth-title">
+          {{ phone_pal_brand('shell-brand') }}
+          <div class="auth-card">
+            {% with messages = get_flashed_messages(with_categories=true) %} {%
+            if messages %}
+            <div class="flash-list">
+              {% for category, message in messages %}
+              <p
+                class="flash-message flash-{{ category }}"
+                role="{{ 'alert' if category == 'error' else 'status' }}"
+              >
+                {{ message }}
+              </p>
+              {% endfor %}
+            </div>
+            {% endif %} {% endwith %} {% block auth_content %}{% endblock %}
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+          const password = toggle.closest(".input-wrap").querySelector("input");
+          const isVisible = password.type === "text";
+
+          password.type = isVisible ? "password" : "text";
+          toggle.dataset.visible = String(!isVisible);
+          toggle.setAttribute("aria-pressed", String(!isVisible));
+          toggle.setAttribute(
+            "aria-label",
+            isVisible ? "Show password" : "Hide password",
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

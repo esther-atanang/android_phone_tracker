@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Verify your email | Phone Pal{% endblock %}
+{% block auth_content %}
+<header class="auth-heading">
+  <p class="auth-eyebrow">One small step</p>
+  <h1 id="auth-title">Check your inbox.</h1>
+  <p class="auth-description">
+    Enter the 6-digit code we sent to {{ email }}.
+  </p>
+</header>
+
+<form
+  id="verification-form"
+  class="auth-form"
+  method="post"
+  action="{{ url_for('auth.verify_user') }}"
+>
+  <div class="form-field">
+    <label for="code">Verification code</label>
+    <div class="input-wrap">
+      <svg
+        class="field-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="3.75" y="5.75" width="16.5" height="12.5" rx="2.5" />
+        <path
+          d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"
+          stroke-width="2.8"
+        />
+      </svg>
+      <input
+        class="verification-input"
+        id="code"
+        name="code"
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        placeholder="000000"
+        minlength="6"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        required
+      />
+    </div>
+  </div>
+
+  <button id="verify-button" class="button button-primary" type="submit">
+    <span>Verify email</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4.5 12h14m-5.5-5.5L18.5 12 13 17.5" />
+    </svg>
+  </button>
+  <p
+    id="otp-countdown"
+    class="otp-countdown"
+    data-created-at="{{ session.get('otp:created').isoformat() if session.get('otp:created') else '' }}"
+    role="status"
+    aria-live="polite"
+  ></p>
+</form>
+
+<p class="resend-note">
+  Didn't receive a code?
+  <a class="text-link" href="{{ url_for('auth.signup') }}">Try again</a>
+</p>
+<p class="auth-switch">
+  <a href="{{ url_for('auth.login') }}">Back to log in</a>
+</p>
+<script>
+  (() => {
+    const form = document.getElementById("verification-form");
+    const button = document.getElementById("verify-button");
+    const countdown = document.getElementById("otp-countdown");
+    const createdAtValue = countdown.dataset.createdAt;
+    // The backend timestamp has no timezone, so interpret it as UTC rather
+    // than letting the browser treat it as local time.
+    const createdAt = new Date(
+      /(?:Z|[+-]\d{2}:?\d{2})$/i.test(createdAtValue)
+        ? createdAtValue
+        : `${createdAtValue}Z`,
+    );
+    if (Number.isNaN(createdAt.getTime())) return;
+
+    // OTPs are cached for five minutes.
+    const expiresAt = createdAt.getTime() + 5 * 60 * 1000;
+    const renderCountdown = () => {
+      const remaining = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+
+      if (remaining === 0) {
+        countdown.textContent = "This code has expired. Request a new code to continue.";
+        button.disabled = true;
+        return;
+      }
+
+      const minutes = Math.floor(remaining / 60);
+      const seconds = remaining % 60;
+      countdown.textContent = `Code expires in ${minutes}:${String(seconds).padStart(2, "0")}.`;
+    };
+
+    renderCountdown();
+    const timer = window.setInterval(() => {
+      renderCountdown();
+      if (button.disabled) window.clearInterval(timer);
+    }, 1000);
+
+    form.addEventListener("submit", (event) => {
+      if (Date.now() >= expiresAt) {
+        event.preventDefault();
+        button.disabled = true;
+        countdown.textContent = "This code has expired. Request a new code to continue.";
+      }
+    });
+  })();
+</script>
+{% endblock %}

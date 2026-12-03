@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff7d9" />
+    <title>Set up Phone Pal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='base.css') }}"
+    />
+  </head>
+  <body class="setup-page">
+    {% set active_step = current_step|int + 1 %}
+    <header class="setup-header">
+      <a
+        class="brand"
+        href="{{ url_for('auth.login') }}"
+        aria-label="Phone Pal home"
+      >
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <g transform="rotate(-5 20 20)">
+              <rect
+                x="2.5"
+                y="2.5"
+                width="35"
+                height="35"
+                rx="11"
+                fill="#ffd04b"
+                stroke="#40312b"
+                stroke-width="3.5"
+              />
+              <circle cx="15" cy="19" r="2.8" fill="#40312b" />
+              <circle cx="25" cy="19" r="2.8" fill="#40312b" />
+            </g>
+          </svg>
+        </span>
+        <span>Phone Pal</span>
+      </a>
+      <nav class="setup-progress" aria-label="Setup progress">
+        <span class="setup-progress-dot{% if active_step > 1 %} is-complete{% endif %}{% if active_step == 1 %} is-current{% endif %}" data-progress="1"></span>
+        <span class="setup-progress-dot{% if active_step > 2 %} is-complete{% endif %}{% if active_step == 2 %} is-current{% endif %}" data-progress="2"></span>
+        <span class="setup-progress-dot{% if active_step > 3 %} is-complete{% endif %}{% if active_step == 3 %} is-current{% endif %}" data-progress="3"></span>
+        <span class="setup-progress-dot{% if active_step > 4 %} is-complete{% endif %}{% if active_step == 4 %} is-current{% endif %}" data-progress="4"></span>
+      </nav>
+      <span class="setup-step-count" id="setup-step-count">{% if active_step > 4 %}Setup complete{% else %}{{ active_step }} of 4{% endif %}</span>
+    </header>
+
+    <main class="setup-main" data-current-step="{{ active_step }}">
+      <div class="setup-loading-overlay" data-setup-loading role="status" aria-live="polite" hidden>
+        <span class="setup-spinner" aria-hidden="true"></span>
+        <span data-loading-label>Loading…</span>
+      </div>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-list setup-flash-list" data-setup-messages>
+        {% for category, message in messages %}
+        <p
+          class="flash-message flash-{{ category }}"
+          role="{{ 'alert' if category == 'error' else 'status' }}"
+        >
+          {{ message }}
+        </p>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="flash-list setup-flash-list" data-setup-messages hidden></div>
+      {% endif %} {% endwith %}
+      <section
+        class="setup-step{% if active_step == 1 %} is-active{% endif %}"
+        data-step="1"
+        aria-labelledby="connect-title"
+        {% if active_step != 1 %}hidden{% endif %}
+      >
+        <p class="setup-eyebrow">First things first</p>
+        <h1 id="connect-title">Connect your phone.</h1>
+        <p class="setup-intro">
+          Pair your phone with Phone Pal over ADB using Android Wireless
+          debugging.
+        </p>
+
+        <div class="setup-connect-layout">
+          <div class="setup-qr-card">
+            <div class="setup-qr-frame" aria-label="Demo QR code placeholder">
+              <div class="setup-qr-content" data-qr-content>
+                {% if qrcode %}
+                <img
+                  class="setup-qr-image"
+                  src="{{ qrcode }}"
+                  alt="Scan this QR code to connect your phone"
+                />
+                {% else %}
+                <svg
+                  class="setup-qr"
+                  viewBox="0 0 21 21"
+                  role="img"
+                  aria-label="Demo QR code"
+                >
+                  <rect width="21" height="21" fill="#fffefa" />
+                  <path
+                    fill="#40312b"
+                    d="M1 1h7v7H1zM2 2v5h5V2zM3 3h3v3H3zM13 1h7v7h-7zM14 2v5h5V2zM15 3h3v3h-3zM1 13h7v7H1zM2 14v5h5v-5zM3 15h3v3H3zM9 1h2v2H9zM9 5h2v2H9zM10 9h2v2h-2zM13 9h2v2h-2zM17 9h2v2h-2zM8 12h2v2H8zM11 13h2v2h-2zM15 12h2v2h-2zM9 16h2v2H9zM12 17h2v2h-2zM16 16h2v2h-2zM19 13h1v3h-1zM9 19h2v1H9zM14 19h2v1h-2zM18 19h2v1h-2z"
+                  />
+                </svg>
+                {% endif %}
+              </div>
+              <div class="setup-device-found" data-device-found role="status" hidden>
+                <span class="setup-device-spark setup-device-spark-one" aria-hidden="true">✦</span>
+                <span class="setup-device-spark setup-device-spark-two" aria-hidden="true">✦</span>
+                <span class="setup-device-illustration" aria-hidden="true">
+                  <svg viewBox="0 0 64 84" fill="none">
+                    <rect x="8" y="3" width="48" height="78" rx="12" fill="#fffefa" stroke="currentColor" stroke-width="3.5" />
+                    <path d="M25 11h14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="25" cy="39" r="2.5" fill="currentColor" />
+                    <circle cx="39" cy="39" r="2.5" fill="currentColor" />
+                    <path d="M26 47c1.4 2 3.4 3 6 3s4.6-1 6-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="32" cy="71" r="2.5" fill="currentColor" />
+                  </svg>
+                  <span class="setup-device-found-mark">✓</span>
+                </span>
+                <span class="setup-device-found-status"><span aria-hidden="true"></span> All paired up!</span>
+                <span class="setup-device-found-title">Your phone is ready</span>
+                <span class="setup-device-found-copy">Wireless debugging connection established.</span>
+              </div>
+            </div>
+            <span class="setup-demo-label" data-qr-label>Demo QR code</span>
+          </div>
+
+          <div class="setup-connect-copy">
+            <h2>Pair over ADB</h2>
+            <ol class="setup-instructions">
+              <li>On your phone, enable Wireless debugging in Developer options.</li>
+              <li>Open the Phone Pal companion app and scan this QR code to start ADB pairing.</li>
+              <li>Confirm the ADB pairing request on your phone.</li>
+            </ol>
+            <p class="setup-privacy-note">
+              <span aria-hidden="true">♧</span> Read-only access. Revoke
+              anytime.
+            </p>
+          </div>
+        </div>
+        <form method="POST" data-device-form>
+        <div class="setup-actions setup-actions-end">
+          <button
+            class="button button-primary setup-next"
+            type="submit"
+            data-next
+            data-device-continue
+            hidden
+            >
+            <span data-continue-label>Continue</span>
+            <span class="setup-next-arrow" data-continue-arrow aria-hidden="true">→</span>
+            <span class="setup-spinner" data-continue-spinner aria-hidden="true" hidden></span>
+          </button>
+        </div>
+        </form>
+      </section>
+
+      <section
+        class="setup-step{% if active_step == 2 %} is-active{% endif %}"
+        data-step="2"
+        aria-labelledby="apps-title"
+        {% if active_step != 2 %}hidden{% endif %}
+      >
+        <button class="setup-back" type="button" data-back>
+          <span aria-hidden="true">‹</span> Back
+        </button>
+        <p class="setup-eyebrow">Protect your focus</p>
+        <h1 id="apps-title">Which apps should we track?</h1>
+        <p class="setup-intro">
+          Choose the apps you want Phone Pal to keep track of. You can change
+          these later.
+        </p>
+        {% set app_pages = apps|default([], true)|batch(8)|list %}
+        {% if app_pages %}
+        <div class="setup-app-pages" aria-label="Apps to track">
+          {% for app_page in app_pages %}
+          <div
+            class="setup-app-page"
+            id="setup-app-page-{{ loop.index }}"
+            aria-label="Page {{ loop.index }} of {{ app_pages|length }}"
+          >
+            <div class="setup-app-grid">
+              {% for app in app_page %}
+              {% if app %}
+              <label class="setup-app">
+                <input
+                  type="checkbox"
+                  name="tracked_apps"
+                  value="{{ app.packageName }}"
+                  data-app-title="{{ app.title }}"
+                  data-package-name="{{ app.packageName }}"
+                  data-app-icon="{{ app.icon }}"
+                  aria-label="Track {{ app.title }}"
+                />
+                <img
+                  class="setup-app-icon"
+                  src="{{ app.icon }}"
+                  alt=""
+                  loading="lazy"
+                />
+                <span class="setup-app-name">{{ app.title }}</span>
+                <span class="setup-check" aria-hidden="true">✓</span>
+              </label>
+              {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="setup-app-grid" aria-label="Apps to track">
+          <p class="setup-app-empty">No apps were found on your phone.</p>
+        </div>
+        {% endif %}
+        {% set current_page = page|default(request.args.get('page', 1)|int, true) %}
+        {% set visible_pages = (current_page|int) - 1 if last_page|default(false) and current_page|int > 1 else current_page|int %}
+        {% if last_page|default(false) %}
+        <p class="setup-app-empty" data-apps-end-message role="status">
+          You’ve reached the end of the app list.
+        </p>
+        {% endif %}
+        <nav class="setup-app-pagination" aria-label="App pages">
+          {% for page_number in range(1, visible_pages + 1) %}
+          <a
+            href="{{ url_for('setup.setup', page=page_number) }}"
+            aria-label="Go to app page {{ page_number }}"
+            {% if page_number == visible_pages %}aria-current="page"{% endif %}
+          >{{ page_number }}</a>
+          {% endfor %}
+          <a
+            href="{{ url_for('setup.setup', page=(current_page|int) + 1) }}"
+            aria-label="Next app page"
+            {% if last_page|default(false) %}hidden{% endif %}
+          >Next</a>
+        </nav>
+        <p class="setup-app-page-count" aria-live="polite">
+          {{ visible_pages }} page{% if visible_pages != 1 %}s{% endif %}{% if last_page|default(false) %} total{% else %} loaded{% endif %}
+        </p>
+        <div class="setup-actions setup-actions-end">
+          <button
+            class="button button-primary setup-next"
+            type="button"
+            data-next
+            data-app-continue
+            {% if not last_page|default(false) %}hidden{% endif %}
+          >
+            Continue <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="setup-step{% if active_step == 3 %} is-active{% endif %}"
+        data-step="3"
+        aria-labelledby="hours-title"
+        {% if active_step != 3 %}hidden{% endif %}
+      >
+        <button class="setup-back" type="button" data-back>
+          <span aria-hidden="true">‹</span> Back
+        </button>
+        <p class="setup-eyebrow">Your daily rhythm</p>
+        <h1 id="hours-title">When do you work?</h1>
+        <p class="setup-intro">
+          We’ll only track distraction time within this window, so evenings and
+          mornings stay yours.
+        </p>
+        <div class="setup-panel">
+          <div class="setup-panel-heading">
+            <span class="setup-symbol" aria-hidden="true">◷</span
+            ><span
+              ><strong>Work window</strong
+              ><small>8 hours per workday</small></span
+            >
+          </div>
+          <div class="setup-time-fields">
+            <label>Start time<input type="time" value="09:00" data-start-time /></label>
+            <span class="setup-time-to">to</span>
+            <label>End time<input type="time" value="17:00" data-end-time /></label>
+          </div>
+        </div>
+        <div class="setup-actions setup-actions-end">
+          <button
+            class="button button-primary setup-next"
+            type="button"
+            data-next
+            data-work-window-continue
+          >
+            Continue <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="setup-step{% if active_step == 4 %} is-active{% endif %}"
+        data-step="4"
+        aria-labelledby="days-title"
+        {% if active_step != 4 %}hidden{% endif %}
+      >
+        <button class="setup-back" type="button" data-back>
+          <span aria-hidden="true">‹</span> Back
+        </button>
+        <p class="setup-eyebrow">Nearly there</p>
+        <h1 id="days-title">Choose your workdays.</h1>
+        <p class="setup-intro">
+          Pick the days that belong in your focus streak. Rest days will never
+          break your progress.
+        </p>
+        <div class="setup-panel setup-days-panel">
+          <div class="setup-days" aria-label="Select workdays">
+            <label class="is-selected"
+              ><input type="checkbox" checked data-weekday="Monday" /><span>M</span></label
+            >
+            <label class="is-selected"
+              ><input type="checkbox" checked data-weekday="Tuesday" /><span>T</span></label
+            >
+            <label class="is-selected"
+              ><input type="checkbox" checked data-weekday="Wednesday" /><span>W</span></label
+            >
+            <label class="is-selected"
+              ><input type="checkbox" checked data-weekday="Thursday" /><span>T</span></label
+            >
+            <label class="is-selected"
+              ><input type="checkbox" checked data-weekday="Friday" /><span>F</span></label
+            >
+            <label><input type="checkbox" data-weekday="Saturday" /><span>S</span></label>
+            <label><input type="checkbox" data-weekday="Sunday" /><span>S</span></label>
+          </div>
+          <p id="workday-count">5 workdays selected</p>
+        </div>
+        <p class="setup-streak-note">
+          <span aria-hidden="true">✧</span> Your streak pauses automatically on
+          unselected days.
+        </p>
+        <div class="setup-actions setup-actions-end">
+          <button
+            class="button button-primary setup-next"
+            type="button"
+            data-finish
+          >
+            Finish setup <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="setup-step setup-complete{% if active_step > 4 %} is-active{% endif %}"
+        data-step="complete"
+        aria-labelledby="complete-title"
+        {% if active_step <= 4 %}hidden{% endif %}
+      >
+        <span class="setup-complete-mark" aria-hidden="true">✓</span>
+        <p class="setup-eyebrow">You’re all set</p>
+        <h1 id="complete-title">Ready to find your focus.</h1>
+        <p class="setup-intro">
+          Your Phone Pal setup is complete. Your preferences are ready to save
+          when account setup is connected.
+        </p>
+      </section>
+    </main>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"
+      integrity="sha512-q/dWJ3kcmjBLU4Qc47E4A9kTB4m3wuTY7vkFJDTZKjTs8jhyGQnaUrxa0Ytd0ssMZhbNua9hE+E7Qv1j+DyZwA=="
+      crossorigin="anonymous"
+    ></script>
+    <script type="text/javascript" charset="utf-8">
+      var socket = io();
+      socket.on("connect", function () {
+        socket.emit("my event", { data: "I'm connected!" });
+        socket.emit("qrcode scan event", "Inital emit");
+      });
+      let deviceCheckPending = false;
+      socket.on("Device found", async (serial_no) =>{
+        if (deviceCheckPending) return;
+        deviceCheckPending = true;
+
+        const qrContent = document.querySelector("[data-qr-content]");
+        const deviceFound = document.querySelector("[data-device-found]");
+        const qrLabel = document.querySelector("[data-qr-label]");
+        const continueButton = document.querySelector("[data-device-continue]");
+        const continueLabel = continueButton.querySelector("[data-continue-label]");
+        const continueArrow = continueButton.querySelector("[data-continue-arrow]");
+        const continueSpinner = continueButton.querySelector("[data-continue-spinner]");
+
+        qrContent.hidden = true;
+        deviceFound.hidden = false;
+        qrLabel.textContent = "Phone connected";
+        continueButton.removeAttribute("hidden")
+    
+      })
+    </script>
+    <script>
+      (() => {
+        const main = document.querySelector(".setup-main");
+        const loadingOverlay = document.querySelector("[data-setup-loading]");
+        const stepCount = document.getElementById("setup-step-count");
+        const progressDots = document.querySelectorAll("[data-progress]");
+        const steps = [...document.querySelectorAll(".setup-step[data-step]")];
+        let currentStep = Number(main.dataset.currentStep);
+
+        const setLoading = (loading, label = "Loading…") => {
+          loadingOverlay.hidden = !loading;
+          loadingOverlay.querySelector("[data-loading-label]").textContent = label;
+          document.body.toggleAttribute("aria-busy", loading);
+        };
+
+        document.querySelectorAll(".setup-app-pagination a").forEach((link) => {
+          link.addEventListener("click", () => setLoading(true, "Loading apps…"));
+        });
+
+        const showStep = (nextStep) => {
+          if (
+            main.classList.contains("is-transitioning") ||
+            nextStep < 1 ||
+            nextStep > 5 ||
+            nextStep === currentStep
+          ) return;
+
+          const previous = steps.find((step) => Number(step.dataset.step) === currentStep);
+          const next = nextStep === 5
+            ? steps.find((step) => step.dataset.step === "complete")
+            : steps.find((step) => Number(step.dataset.step) === nextStep);
+          if (!next) return;
+
+          main.classList.add("is-transitioning");
+          previous?.classList.remove("is-active");
+          previous?.classList.add("is-leaving");
+          next.hidden = false;
+          next.classList.add("is-active", "is-entering");
+          currentStep = nextStep;
+          main.dataset.currentStep = String(currentStep);
+
+          progressDots.forEach((dot) => {
+            const step = Number(dot.dataset.progress);
+            dot.classList.toggle("is-current", step === currentStep);
+            dot.classList.toggle("is-complete", step < currentStep);
+          });
+          stepCount.textContent = currentStep > 4 ? "Setup complete" : `${currentStep} of 4`;
+
+          window.setTimeout(() => {
+            if (previous) {
+              previous.hidden = true;
+              previous.classList.remove("is-leaving");
+            }
+            next.classList.remove("is-entering");
+            main.classList.remove("is-transitioning");
+          }, 300);
+        };
+
+        document.querySelectorAll("[data-next]:not([data-device-continue]):not([data-app-continue]):not([data-work-window-continue])").forEach((button) => {
+          button.addEventListener("click", () => showStep(currentStep + 1));
+        });
+        document.querySelectorAll("[data-back]").forEach((button) => {
+          button.addEventListener("click", () => showStep(currentStep - 1));
+        });
+        const showRequestError = (error) => {
+          const message = document.createElement("p");
+          message.className = "flash-message flash-error";
+          message.setAttribute("role", "alert");
+          message.textContent = error.message || "Unable to save setup. Please try again.";
+          messageContainer.replaceChildren(message);
+          messageContainer.hidden = false;
+        };
+        const postSetupPayload = async (payload) => {
+          let navigating = false;
+          setLoading(true, "Saving setup…");
+          try {
+            const response = await fetch(window.location.href, {
+              method: "POST",
+              headers: { Accept: "application/json", "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "Unable to save setup. Please try again.");
+            messageContainer.replaceChildren();
+            messageContainer.hidden = true;
+            if (result.next_url) {
+              navigating = true;
+              setLoading(true, "Finishing setup…");
+              window.location.assign(result.next_url);
+            }
+            return result;
+          } finally {
+            if (!navigating) setLoading(false);
+          }
+        };
+
+        const workWindowButton = document.querySelector("[data-work-window-continue]");
+        workWindowButton.addEventListener("click", async () => {
+          const startInput = document.querySelector("[data-start-time]");
+          const endInput = document.querySelector("[data-end-time]");
+          if (!startInput.value || !endInput.value) {
+            showRequestError(new Error("Choose both a start and end time."));
+            return;
+          }
+          const atTime = (value) => {
+            const [hours, minutes] = value.split(":").map(Number);
+            const date = new Date();
+            date.setHours(hours, minutes, 0, 0);
+            return date;
+          };
+          const start = atTime(startInput.value);
+          const end = atTime(endInput.value);
+          if (end <= start) end.setDate(end.getDate() + 1);
+          workWindowButton.disabled = true;
+          try {
+            await postSetupPayload({ starttime: start.getTime(), endtime: end.getTime() });
+            showStep(currentStep + 1);
+          } catch (error) { showRequestError(error); }
+          finally { workWindowButton.disabled = false; }
+        });
+
+        document.querySelector("[data-finish]").addEventListener("click", async (event) => {
+          const button = event.currentTarget;
+          const weekdays = [...document.querySelectorAll("[data-weekday]:checked")]
+            .map((input) => input.dataset.weekday);
+          button.disabled = true;
+          try {
+            const result = await postSetupPayload({ weekdays });
+            if (!result.next_url) showStep(5);
+          } catch (error) { showRequestError(error); }
+          finally { button.disabled = false; }
+        });
+
+        const deviceForm = document.querySelector("[data-device-form]");
+        const messageContainer = document.querySelector("[data-setup-messages]");
+        deviceForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const submitButton = deviceForm.querySelector("[data-device-continue]");
+          const spinner = submitButton.querySelector("[data-continue-spinner]");
+          submitButton.disabled = true;
+          spinner.hidden = false;
+          setLoading(true, "Connecting your phone…");
+          let navigating = false;
+
+          try {
+            const response = await fetch(deviceForm.action, {
+              method: deviceForm.method,
+              headers: { Accept: "application/json" },
+              body: new FormData(deviceForm),
+            });
+            const result = await response.json();
+            if (!response.ok) {
+              throw new Error(result.error || "Unable to continue setup. Please try again.");
+            }
+            messageContainer.replaceChildren();
+            messageContainer.hidden = true;
+            if (result.next_url) {
+              // Reload setup with GET so the server renders the newly saved step.
+              navigating = true;
+              setLoading(true, "Loading apps…");
+              window.location.assign(result.next_url);
+              return;
+            }
+            showStep(Number(result.next_step) || currentStep + 1);
+          } catch (error) {
+            const message = document.createElement("p");
+            message.className = "flash-message flash-error";
+            message.setAttribute("role", "alert");
+            message.textContent = error.message || "Unable to continue setup. Please try again.";
+            messageContainer.replaceChildren(message);
+            messageContainer.hidden = false;
+          } finally {
+            submitButton.disabled = false;
+            spinner.hidden = true;
+            if (!navigating) setLoading(false);
+          }
+        });
+
+        const appContinueButton = document.querySelector("[data-app-continue]");
+        appContinueButton.addEventListener("click", async () => {
+          appContinueButton.disabled = true;
+          setLoading(true, "Saving tracked apps…");
+          try {
+            const selectedApps = JSON.parse(sessionStorage.getItem("phone-pal-tracked-apps") || "[]");
+            const response = await fetch(window.location.href, {
+              method: "POST",
+              headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ tracked_apps: selectedApps }),
+            });
+            const result = await response.json();
+            if (!response.ok) {
+              throw new Error(result.error || "Unable to save tracked apps. Please try again.");
+            }
+            messageContainer.replaceChildren();
+            messageContainer.hidden = true;
+            showStep(currentStep + 1);
+          } catch (error) {
+            const message = document.createElement("p");
+            message.className = "flash-message flash-error";
+            message.setAttribute("role", "alert");
+            message.textContent = error.message || "Unable to save tracked apps. Please try again.";
+            messageContainer.replaceChildren(message);
+            messageContainer.hidden = false;
+          } finally {
+            appContinueButton.disabled = false;
+            setLoading(false);
+          }
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const appSection = document.querySelector('[data-step="2"]');
+        const appInputs = [...document.querySelectorAll('.setup-app input[name="tracked_apps"]')];
+        if (!appSection) return;
+
+        const storageKey = 'phone-pal-tracked-apps';
+        const readSelected = () => {
+          try {
+            const stored = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
+            if (!Array.isArray(stored)) return new Map();
+            return new Map(stored.flatMap((item) => {
+              if (typeof item === "string") return [[item, null]];
+              const packageName = item?.packageName || item?.package_name;
+              return packageName ? [[packageName, item]] : [];
+            }));
+          } catch { return new Map(); }
+        };
+        const selected = readSelected();
+
+        appInputs.forEach((input) => {
+          input.checked = selected.has(input.value);
+          input.closest('label').classList.toggle('is-selected', input.checked);
+          input.addEventListener('change', () => {
+            if (input.checked) {
+              selected.set(input.value, {
+                title: input.dataset.appTitle,
+                packageName: input.dataset.packageName,
+                icon: input.dataset.appIcon,
+              });
+            } else selected.delete(input.value);
+            sessionStorage.setItem(storageKey, JSON.stringify([...selected.values()].filter(Boolean)));
+            input.closest('label').classList.toggle('is-selected', input.checked);
+          });
+        });
+
+        document
+          .querySelectorAll(".setup-days input")
+          .forEach((input) => {
+            input.addEventListener("change", () => {
+              const selectedDays = document.querySelectorAll(
+                ".setup-days input:checked",
+              ).length;
+              document.getElementById("workday-count").textContent =
+                `${selectedDays} workday${selectedDays === 1 ? "" : "s"} selected`;
+            });
+          });
+      })();
+    </script>
+  </body>
+</html>
